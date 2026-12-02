@@ -1,0 +1,405 @@
+/* Mobile Header Styles - تصميم الهيدر للموبايل */
+
+/* CSS Variables for Mobile Header */
+:root {
+    --mobile-header-bg: linear-gradient(135deg, #4A90A4 0%, #6BB6C7 100%);
+    --mobile-header-shadow: 0 4px 20px rgba(74, 144, 164, 0.15);
+    --mobile-header-text: white;
+    --mobile-header-border: rgba(255, 255, 255, 0.1);
+    --mobile-hamburger-bg: rgba(255, 255, 255, 0.15);
+    --mobile-hamburger-hover: rgba(255, 255, 255, 0.25);
+    --mobile-user-bg: rgba(255, 255, 255, 0.1);
+    --mobile-user-border: rgba(255, 255, 255, 0.2);
+}
+
+/* Dark Theme Support */
+[data-theme="dark"] {
+    --mobile-header-bg: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+    --mobile-header-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --mobile-header-text: #E7EEF7;
+    --mobile-header-border: rgba(255, 255, 255, 0.08);
+    --mobile-hamburger-bg: rgba(255, 255, 255, 0.1);
+    --mobile-hamburger-hover: rgba(255, 255, 255, 0.2);
+    --mobile-user-bg: rgba(255, 255, 255, 0.08);
+    --mobile-user-border: rgba(255, 255, 255, 0.15);
+}
+
+/* Main Mobile Header */
+.mobile-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: var(--mobile-header-bg);
+    box-shadow: var(--mobile-header-shadow);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--mobile-header-border);
+    transition: all 0.3s ease;
+    display: none; /* مخفي افتراضياً */
+}
+
+/* إظهار الهيدر على الموبايل فقط */
+@media (max-width: 768px) {
+    .mobile-header {
+        display: block;
+    }
+}
+
+.mobile-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--mobile-header-border);
+}
+
+/* Hamburger Button */
+.mobile-sidebar-toggle {
+    background: var(--mobile-hamburger-bg);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--mobile-header-text);
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    gap: 4px;
+}
+
+.mobile-sidebar-toggle:hover {
+    background: var(--mobile-hamburger-hover);
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.hamburger-line {
+    width: 20px;
+    height: 2px;
+    background: var(--mobile-header-text);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.mobile-sidebar-toggle:hover .hamburger-line {
+    background: var(--mobile-header-text);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+/* Active State for Hamburger */
+.mobile-sidebar-toggle.active .hamburger-line:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.mobile-sidebar-toggle.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-sidebar-toggle.active .hamburger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Brand Section */
+.mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--mobile-header-text);
+    flex: 1;
+    justify-content: center;
+}
+
+.mobile-logo {
+    position: relative;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.mobile-logo .logo-image {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    z-index: 2;
+    position: relative;
+}
+
+.logo-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+    animation: mobile-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes mobile-glow {
+    0% { transform: scale(1) rotate(0deg); opacity: 0.3; }
+    100% { transform: scale(1.2) rotate(180deg); opacity: 0.6; }
+}
+
+.mobile-brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mobile-brand-text h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--mobile-header-text);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 400;
+    margin-top: 2px;
+    line-height: 1;
+}
+
+/* User Info Section */
+.mobile-user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--mobile-header-text);
+    padding: 0.5rem 0.8rem;
+    background: var(--mobile-user-bg);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--mobile-user-border);
+    transition: all 0.3s ease;
+}
+
+.mobile-user-info:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.02);
+}
+
+.mobile-user-info .user-avatar {
+    width: 35px;
+    height: 35px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--mobile-header-text);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.mobile-user-info .user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.mobile-user-info .user-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--mobile-header-text);
+    line-height: 1.2;
+}
+
+.mobile-user-info .user-status {
+    font-size: 0.65rem;
+    color: #4ade80;
+    font-weight: 400;
+    line-height: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .mobile-navbar {
+        padding: 0.8rem 1rem;
+    }
+    
+    .mobile-sidebar-toggle {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .hamburger-line {
+        width: 18px;
+        height: 2px;
+    }
+    
+    .mobile-logo {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .mobile-logo .logo-image {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .mobile-brand-text h2 {
+        font-size: 1rem;
+    }
+    
+    .brand-subtitle {
+        font-size: 0.65rem;
+    }
+    
+    .mobile-user-info {
+        padding: 0.4rem 0.6rem;
+        gap: 0.6rem;
+    }
+    
+    .mobile-user-info .user-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+    }
+    
+    .mobile-user-info .user-name {
+        font-size: 0.75rem;
+    }
+    
+    .mobile-user-info .user-status {
+        font-size: 0.6rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .mobile-navbar {
+        padding: 0.7rem 0.8rem;
+    }
+    
+    .mobile-brand-text h2 {
+        font-size: 0.9rem;
+    }
+    
+    .brand-subtitle {
+        display: none;
+    }
+    
+    .mobile-user-info .user-details {
+        display: none;
+    }
+}
+
+/* Animation for smooth transitions */
+.mobile-header {
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Overlay for mobile sidebar */
+.mobile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1001; /* أقل من السايدبار */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    display: none; /* مخفي افتراضياً */
+}
+
+.mobile-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    display: block;
+}
+
+/* Mobile sidebar positioning */
+@media (max-width: 768px) {
+    #appSidebar {
+        top: 0; /* يغطي من أعلى */
+        z-index: 1200; /* فوق الهيدر */
+    }
+}
+
+/* Print styles */
+@media print {
+    .mobile-header {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+	/* Ensure header sits below sidebar when open */
+	.mobile-header,
+	header {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 1100; /* الهيدر فوق السايدبار */
+	}
+
+	/* Sidebar slides under the header */
+	#appSidebar {
+		position: fixed;
+		top: var(--mobile-header-height, 70px); /* يبدأ تحت الهيدر */
+		right: 0; /* يدخل من اليمين */
+		left: 0;
+		width: 100%;
+		height: calc(100vh - var(--mobile-header-height, 70px));
+		overflow: auto;
+		background: #fff;
+		z-index: 1090; /* تحت الهيدر وفوق المحتوى */
+		transform: translateX(100%);
+		transition: transform 0.25s ease-in-out;
+		will-change: transform;
+	}
+
+	/* Open state hooks from JS */
+	#appSidebar.open,
+	#appSidebar.is-open {
+		transform: translateX(0);
+	}
+
+	/* Optional: lock body scroll when sidebar open */
+	html.sidebar-open,
+	body.sidebar-open {
+		overflow: hidden;
+		height: 100%;
+	}
+}
+
+/* Overlay must be below sidebar and header on mobile */
+@media (max-width: 768px) {
+	.mobile-overlay {
+		position: fixed;
+		top: var(--mobile-header-height, 70px);
+		height: calc(100vh - var(--mobile-header-height, 70px));
+		z-index: 1080; /* تحت السايدبار وفوق المحتوى، وتحت الهيدر */
+	}
+}

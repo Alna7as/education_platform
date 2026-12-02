@@ -1,0 +1,485 @@
+/* Modern Admin Header Styles - Enhanced Design */
+.admin-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, #006666 0%, #20B2AA 100%);
+    box-shadow: 0 8px 32px rgba(0, 102, 102, 0.12);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.admin-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 2rem;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.admin-navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.sidebar-toggle {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.sidebar-toggle:hover {
+    background: rgba(255,255,255,0.25);
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.sidebar-toggle i {
+    font-size: 1.2rem;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: white;
+}
+
+.logo-icon {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(45deg, #006666, #20B2AA);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 102, 102, 0.4);
+    overflow: hidden;
+}
+
+.logo-icon i {
+    font-size: 1.8rem;
+    color: white;
+    z-index: 2;
+    position: relative;
+}
+
+.logo-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    0% { transform: scale(1) rotate(0deg); opacity: 0.5; }
+    100% { transform: scale(1.2) rotate(180deg); opacity: 0.8; }
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-text h2 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    letter-spacing: 0.5px;
+}
+
+.brand-subtitle {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.8);
+    font-weight: 400;
+    margin-top: 2px;
+}
+
+.admin-navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: white;
+    padding: 0.75rem 1.25rem;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.welcome-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    opacity: 0.95;
+}
+
+.user-status {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    color: #4ade80;
+}
+
+.user-avatar {
+    position: relative;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(45deg, #1e293b, #334155);
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.user-avatar i {
+    font-size: 1.8rem;
+    color: white;
+}
+
+.status-indicator {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    background: #4ade80;
+    border: 2px solid white;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.admin-navbar-menu .btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    font-size: 0.9rem;
+}
+
+.admin-navbar-menu .btn-outline {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(10px);
+}
+
+.admin-navbar-menu .btn-outline:hover {
+    background: rgba(255,255,255,0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    border-color: rgba(255,255,255,0.5);
+}
+
+.admin-navbar-menu .btn-danger {
+    background: linear-gradient(45deg, #ef4444, #dc2626);
+    color: white;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+}
+
+.admin-navbar-menu .btn-danger:hover {
+    background: linear-gradient(45deg, #dc2626, #ef4444);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.5);
+}
+
+
+
+/* Enhanced ripple effect styles */
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 70%);
+    transform: scale(0);
+    animation: ripple-animation-enhanced 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+@keyframes ripple-animation-enhanced {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.nav-item {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logo-icon {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-toggle {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.admin-sidebar {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Large screens (1200px and up) */
+@media (min-width: 1200px) {
+    .admin-navbar {
+        padding: 1.25rem 3rem;
+    }
+    
+    .brand-text h2 {
+        font-size: 1.8rem;
+    }
+    
+    .admin-navbar-menu {
+        gap: 2.5rem;
+    }
+}
+
+/* Medium screens (768px to 1199px) */
+@media (max-width: 1199px) and (min-width: 768px) {
+    .admin-navbar {
+        padding: 1rem 1.5rem;
+    }
+    
+    .brand-text h2 {
+        font-size: 1.4rem;
+    }
+    
+    .brand-subtitle {
+        font-size: 0.8rem;
+    }
+    
+    .admin-navbar-menu {
+        gap: 1.5rem;
+    }
+    
+    .user-info {
+        padding: 0.6rem 1rem;
+    }
+    
+    .admin-navbar-menu .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* Small screens (576px to 767px) */
+@media (max-width: 767px) {
+    .admin-navbar {
+        padding: 0.8rem 1rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    
+    .admin-navbar-brand {
+        flex: 1;
+        min-width: 200px;
+    }
+    
+    .brand-text h2 {
+        font-size: 1.2rem;
+    }
+    
+    .brand-subtitle {
+        font-size: 0.75rem;
+    }
+    
+    .logo-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .logo-icon i {
+        font-size: 1.5rem;
+    }
+    
+    .sidebar-toggle {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .admin-navbar-menu {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+    
+    .user-info {
+        padding: 0.5rem 0.8rem;
+        gap: 0.8rem;
+    }
+    
+    .user-details {
+        display: none; /* إخفاء تفاصيل المستخدم على الشاشات الصغيرة */
+    }
+    
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .user-avatar i {
+        font-size: 1.5rem;
+    }
+    
+    .action-buttons {
+        gap: 0.5rem;
+    }
+    
+    .admin-navbar-menu .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+    
+    .admin-navbar-menu .btn span {
+        display: none; /* إخفاء النصوص في الأزرار على الشاشات الصغيرة */
+    }
+}
+
+/* Extra small screens (up to 575px) */
+@media (max-width: 575px) {
+    .admin-navbar {
+        padding: 0.6rem 0.8rem;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .admin-navbar-brand {
+        justify-content: center;
+        margin-bottom: 0.5rem;
+    }
+    
+    .brand-text h2 {
+        font-size: 1rem;
+    }
+    
+    .brand-subtitle {
+        font-size: 0.7rem;
+    }
+    
+    .logo-icon {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .logo-icon i {
+        font-size: 1.3rem;
+    }
+    
+    .sidebar-toggle {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .admin-navbar-menu {
+        justify-content: center;
+        gap: 0.8rem;
+    }
+    
+    .user-info {
+        padding: 0.4rem 0.6rem;
+        justify-content: center;
+    }
+    
+    .user-avatar {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .user-avatar i {
+        font-size: 1.3rem;
+    }
+    
+    .action-buttons {
+        gap: 0.4rem;
+        justify-content: center;
+    }
+    
+    .admin-navbar-menu .btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.75rem;
+        min-width: 40px;
+        justify-content: center;
+    }
+}
+
+/* Landscape orientation on mobile devices */
+@media (max-width: 767px) and (orientation: landscape) {
+    .admin-navbar {
+        padding: 0.5rem 1rem;
+        flex-direction: row;
+    }
+    
+    .admin-navbar-brand {
+        margin-bottom: 0;
+    }
+    
+    .brand-text h2 {
+        font-size: 1.1rem;
+    }
+    
+    .admin-navbar-menu {
+        gap: 0.8rem;
+    }
+}
+
+/* Print styles */
+@media print {
+    .admin-header {
+        display: none;
+    }
+}

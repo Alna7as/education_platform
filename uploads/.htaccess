@@ -1,0 +1,26 @@
+# حماية مجلد الرفع
+# Protect upload directory
+
+# منع تنفيذ ملفات PHP
+<Files "*.php">
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+# منع تنفيذ ملفات JavaScript
+<Files "*.js">
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+# منع تنفيذ ملفات HTML
+<Files "*.html">
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+# السماح بملفات الوسائط فقط
+<FilesMatch "\.(jpg|jpeg|png|gif|mp4|avi|mov|mkv|pdf|doc|docx)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>

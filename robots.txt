@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://mr-ahmed-shaban.com/sitemap.xml
+Sitemap: https://mr-ahmed-shaban.com/sitemap.php
+
+# Disallow admin area
+Disallow: /admin/
+Disallow: /ajax/
+Disallow: /config/
+Disallow: /logs/
+Disallow: /cache/
+
+# Allow important pages
+Allow: /index.php
+Allow: /courses.php
+Allow: /course.php
+Allow: /login.php
+Allow: /register.php
+
+# Crawl delay
+Crawl-delay: 1
